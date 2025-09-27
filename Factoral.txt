@@ -1,0 +1,14 @@
+public class Factoral
+{
+    public static void main(String[] args)
+    {
+        int n=5;
+        int factoral=1, num=1;
+        while(num<=n)
+        {
+            factoral*=num;
+            num++;
+        }
+        System.out.println("Factoral of "+n+" = "+factoral);
+    }
+}

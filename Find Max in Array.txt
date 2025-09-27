@@ -1,0 +1,16 @@
+public class MaxNumberInArray
+{
+    public static void main(String[] args)
+    {
+        int[] num = {1,8,12,14,2,0};
+        int maxNo=0;
+        for(int i=0; i<num.length; i++)
+        {
+            if(num[i] > maxNo)
+            {
+                maxNo = num[i];
+            }
+        }
+        System.out.println("Max number in array is "+maxNo);
+    }
+}

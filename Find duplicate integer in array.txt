@@ -1,0 +1,33 @@
+import java.util.ArrayList;
+public class DuplicateNo
+{
+    public static void main(String args[])
+    {
+        int[] numbers={11,1,1,12,11,15,12,12};
+        ArrayList<Integer> duplicateno=findDuplicateNo(numbers);
+        if(!duplicateno.isEmpty())
+        {
+            System.out.println("Duplicate numbers in array: "+duplicateno);
+        }
+        else
+        {
+            System.out.println("No Duplicate numbers in array");
+        }
+    }
+    
+    public static ArrayList<Integer> findDuplicateNo(int[] num)
+    {
+        ArrayList<Integer> duplicateNo=new ArrayList<Integer>();
+        for(int i=0;i<num.length;i++)
+        {
+            for(int j=i+1;j<num.length;j++)
+            {
+                if (num[i]==num[j]&& !duplicateNo.contains(num[i]))
+                {
+                    duplicateNo.add(num[i]);
+                }
+            }
+        }
+        return duplicateNo;
+    }
+}

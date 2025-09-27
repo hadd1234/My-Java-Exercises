@@ -1,0 +1,25 @@
+import java.util.*;
+public class FindArrayIsAssending
+{
+    public static void main(String[] args)
+    {
+        int[] num = {1,2,3,4,5,6};
+        boolean sorted=true;
+        for(int i=1; i<num.length; i++)
+        {
+            if(num[i]<num[i-1])
+            {
+                sorted=false;
+                break;
+            }
+        }
+        if(sorted)
+        {
+            System.out.println("Array is in accending order.");
+        }
+        else
+        {
+            System.out.println("Array is not in accending order.");
+        }
+    }
+}

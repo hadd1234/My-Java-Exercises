@@ -1,0 +1,107 @@
+import java.util.*;
+public class ArrayList1
+{
+    public static void main(String[] args)
+    {
+        ArrayList<String> fruits=new ArrayList<>();
+        fruits.add("Mango");
+        fruits.add("Banana");
+        fruits.add("Lichy");
+        fruits.add("Apple");
+        fruits.add("Orange");
+        System.out.println("List of fruits using for loop: ");
+        for(int i=0;i<fruits.size();i++)
+        {
+            System.out.print(" "+fruits.get(i));
+        }
+        System.out.println("\nPrint ArrayList using foreach loop");
+        for(String f:fruits)
+        {
+            System.out.print(" "+f);
+        }
+        System.out.println("\nPrint ArrayList using Iterator loop");
+        Iterator<String> it=fruits.iterator();
+        while(it.hasNext())
+        {
+            System.out.print(" "+it.next());
+        }
+        System.out.println("\nFirst element in array is "+fruits.get(0));
+        System.out.println("Last element in array is "+fruits.get(fruits.size()-1));
+        System.out.println("Size of ArrayList is: "+fruits.size());
+    //    fruits.set(1,"mango");
+    //    System.out.println("Updated Array List "+fruits);
+        boolean found=false;
+        for(int i=0;i<fruits.size();i++)
+        {
+            if(fruits.get(i).equals("Banana"))
+            {
+                found=true;
+                System.out.println("Banana exists in list at index "+i);
+            }
+        }
+        if(found==false)
+        {
+            System.out.println("Banana Not Found");
+        }
+      //  fruits.remove("Apple");
+     //   fruits.remove(2);
+        System.out.println("Updated Array List "+fruits);
+        Collections.sort(fruits);
+        System.out.println("Asending sorted list "+fruits);
+        Collections.reverse(fruits);
+        System.out.println("desending sorted list "+fruits);
+        String[] strArr={"Red", "Green", "Blue"};
+        
+        List<String> strList= new ArrayList<>(Arrays.asList(strArr));
+        System.out.println("Array converted in to List "+strList);
+        
+        int[] num={1,2,3,4,5,6,7,8,9,10};
+        List<Integer> listNum = new ArrayList<>();
+        for(int n:num)
+        {
+            listNum.add(n);
+        }
+        Iterator<Integer> it1=listNum.iterator();
+        while(it1.hasNext())
+        {
+            int n=it1.next();
+            if(n%2==0)
+            {
+                it1.remove();
+            }
+        }
+        System.out.println("Removed all even numbers "+listNum);
+        
+        List<Integer> clonenum=new ArrayList<>(listNum);
+        System.out.println("Copy of odd number list "+clonenum);
+        int j=0;
+        for(int i=clonenum.size()-1;i>=0;i--)
+        {
+            clonenum.set(j,clonenum.get(i));
+            j++;
+        }
+        System.out.println("Reversed ArrayList is "+clonenum);
+        
+        int[] num2={1,2,1,2,3,4,3,5,6,7,8};
+        List<Integer> num2List = new ArrayList<>();
+        for(int n:num2)
+        {
+            num2List.add(n);
+        }
+        System.out.println("Duplicate number List: "+num2List);
+        for(int i=0;i<num2List.size();i++)
+        {
+            for(int k=0;k<num2List.size();k++)
+            {
+                if(num2List.get(i)==num2List.get(k)&&i!=k)
+                {
+                    num2List.remove(k);
+                }
+            }
+        }
+        System.out.println("Removed Duplicate list "+num2List);
+        
+        
+        
+    }
+}

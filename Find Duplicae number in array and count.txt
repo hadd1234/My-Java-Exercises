@@ -1,0 +1,23 @@
+import java.util.*;
+public class FindDuplicateNumbers
+{
+    public static void main (String[] args)
+    {
+        int[] num={2,6,9,2,6,2};
+        HashMap<Integer,Integer> map = new HashMap<Integer,Integer>();
+        
+        for(Integer n:num)
+        {
+            map.put(n, map.merge(n,1,Integer::sum));
+        }
+        
+        System.out.println("Below are duplicate numbers and there count");
+        for(Map.Entry<Integer,Integer> entry : map.entrySet())
+        {
+            if(entry.getValue()>1)
+            {
+                System.out.println(entry.getValue()+" --> "+entry.getKey());
+            }
+        }
+    }
+}

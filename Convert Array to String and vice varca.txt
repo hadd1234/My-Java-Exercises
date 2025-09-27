@@ -1,0 +1,37 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class ConvertArrayToLIst
+{
+    public static void main(String args[])
+    {
+        String[] fruites={"Banana","Apple","Grapes","Orange"};
+        List<String> fruites2=arrayToList(fruites);
+        System.out.println("Array converted to list");
+        for(String f : fruites2)
+        {
+            System.out.println(f);
+        }
+        String[] fruites3=backToArray(fruites2);
+        System.out.println("Retrun back to Array");
+        for(int i=0;i<fruites3.length;i++)
+        {
+            System.out.println(fruites3[i]);
+        }
+    }
+    public static List<String> arrayToList(String[] arr)
+    {
+        List<String> fruiteList = new ArrayList<>();
+        for (int i=0;i<arr.length;i++)
+        {
+            fruiteList.add(arr[i]);
+        }
+        return fruiteList;
+    }
+    
+    public static String[] backToArray(List<String> list)
+    {
+        String[] backToArray= list.toArray(new String[0]);
+        return backToArray;
+    }
+}

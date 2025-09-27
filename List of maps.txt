@@ -1,0 +1,80 @@
+import java.util.*;
+public class EmployeeData
+{
+    public static void main(String args[])
+    {
+        List<Map<String, Object>> empData = new ArrayList<>();
+        Map<String, Object> emp1= new HashMap<>();
+        emp1.put("id", 101);
+        emp1.put("name", "XYZ");
+        emp1.put("Department", "IT");
+        emp1.put("Salary", 1000.25);
+        
+        Map<String, Object> emp2= new HashMap<>();
+        emp2.put("id", 102);
+        emp2.put("name", "ABC");
+        emp2.put("Department", "QA");
+        emp2.put("Salary", 2000);
+        
+        Map<String, Object> emp3= new HashMap<>();
+        emp3.put("id", 103);
+        emp3.put("name", "MMM");
+        emp3.put("Department", "QA");
+        emp3.put("Salary", 2500);
+        
+        Map<String, Object> emp4= new HashMap<>();
+        emp4.put("id", 104);
+        emp4.put("name", "AAA");
+        emp4.put("Department", "HR");
+        emp4.put("Salary", 1500.33);
+        
+        Map<String, Object> emp5= new HashMap<>();
+        emp5.put("id", 105);
+        emp5.put("name", "DDD");
+        emp5.put("Department", "PM");
+        emp5.put("Salary", 3500.33);
+        
+        empData.add(emp1);
+        empData.add(emp2);
+        empData.add(emp3);
+        empData.add(emp4);
+        empData.add(emp5);
+        
+        System.out.println("All employee data");
+        for(Map<String, Object> emp:empData)
+        {
+            System.out.println("ID = "+emp.get("id"));
+            System.out.println("Name = "+emp.get("name"));
+            System.out.println("Department = "+emp.get("Department"));
+            System.out.println("Salary = "+emp.get("Salary"));
+            
+        }
+        
+        double highSal = 0;
+        Map<String, Object> highSalemp = null;
+        for(Map<String, Object> emp: empData)
+        {
+            if(((Number)emp.get("Salary")).doubleValue() > highSal)
+            {
+                highSal=((Number)emp.get("Salary")).doubleValue();
+                highSalemp= emp;
+            }
+        }
+        System.out.println("Hightest Salary is: "+highSal+" and employee name is "+highSalemp.get("name"));
+        
+        double avgSal=0;
+        for(Map<String, Object> emp: empData)
+        {
+            avgSal += ((Number)emp.get("Salary")).doubleValue();
+        }
+        System.out.println("Average Salary is "+avgSal/empData.size());
+        
+        for(Map<String, Object> emp: empData)
+        {
+            if(emp.get("Department").equals("QA"))
+            {
+                System.out.println("This employee belong to QA dept "+emp.get("name"));
+            }
+        }
+    }
+}

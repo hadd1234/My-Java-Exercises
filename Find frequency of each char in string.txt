@@ -1,0 +1,16 @@
+import java.util.*;
+public class FindFreqOfEchaChar
+{
+    public static void main(String[] args)
+    {
+        String str = "Harshad";
+        HashMap<Character,Integer> map = new HashMap<Character,Integer>();
+        for(char c:str.toLowerCase().toCharArray())
+        {
+            map.put(c, map.getOrDefault(c,0)+1);
+        }
+        
+        System.out.println("Below are frequecy of each char");
+        System.out.println(map);
+    }
+}

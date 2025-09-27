@@ -1,0 +1,21 @@
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
+import java.util.Arrays;
+public class Skills
+{
+    public static void main (String args[])
+    {
+        Map <String, List<String>> employeeSkills = new HashMap<>();
+        employeeSkills.put("ABC", Arrays.asList("API Testing", "MHCIT"));
+        employeeSkills.put("XYZ", Arrays.asList("UI Testing", "MS-Excel"));
+        employeeSkills.put("WRT", Arrays.asList("Relax", "Enjoy"));
+        
+        for(Map.Entry <String, List<String>> entry:employeeSkills.entrySet())
+        {
+            System.out.println("Employee Name is "+entry.getKey());
+            System.out.println("Employee Skills are "+entry.getValue());
+            System.out.println("---------------------------");
+        }
+    }
+}

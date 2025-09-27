@@ -1,0 +1,23 @@
+public class PalindromNum
+{
+    public static void main(String[] args)
+    {
+        int originalnum = 121;
+        int num=originalnum;
+        int reverseNum =0;
+        while(num!=0)
+        {
+            int digit = num%10; // get last digit
+            reverseNum = reverseNum * 10 + digit; //building rev num
+            num = (num/10); //remove last digit
+        }
+        if(reverseNum==originalnum)
+        {
+            System.out.println(originalnum+" is Palindrom");
+        }
+        else
+        {
+            System.out.println(originalnum+" is not Palindrom");
+        }
+    }
+}

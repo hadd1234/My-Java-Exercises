@@ -1,0 +1,22 @@
+public class Countvowelsandconsonants
+{
+    public static void main(String[] args)
+    {
+        String str="Hellow Word";
+        int vovel=0;
+        int consonants=0;
+        for(char c:str.toCharArray())
+        {
+            if("aeiou".indexOf(c)!=-1)
+            {
+                vovel++;
+            }
+            else
+            {
+                consonants++;
+            }
+        }
+        System.out.println("Number of vovels in "+str+" are "+vovel);
+        System.out.println("Number of consonants in "+str+" are "+consonants);
+    }
+}

@@ -1,0 +1,31 @@
+import java.util.*;
+public class FindDuplicateString
+{
+    public static void main (String[] args)
+    {
+        String[] strarr = {"Apple", "Banana", "Apple", "Orange", "Apple", "Banana"};
+        boolean[] isDuplicate= new boolean[strarr.length];
+        
+        for(int i=0;i<strarr.length;i++)
+        {
+            
+            int count = 0;
+            if(isDuplicate[i]==true)
+            {
+                continue;
+            }
+            for(int j=0;j<strarr.length;j++)
+            {
+                if(strarr[i].equals(strarr[j]))
+                {
+                    isDuplicate[j] = true;
+                    count++;
+                }
+            }
+            if(count>1 && isDuplicate[i] == true)
+            {
+                System.out.println("Duplicate value and Count: "+strarr[i]+" --> "+count);
+            }
+        }
+    }
+}

@@ -1,0 +1,28 @@
+public class FindDuplicateNumbers
+{
+    public static void main (String[] args)
+    {
+        int[] num={2,6,9,2,6,2};
+        boolean[] isDuplicate = new boolean[num.length];
+        for(int i=0;i<num.length;i++)
+        {
+            if(isDuplicate[i]==true)
+            {
+                continue;
+            }
+            int count = 0;
+            for(int j=0;j<num.length;j++)
+            {
+                if(num[i]==num[j])
+                {
+                    count++;
+                    isDuplicate[j]=true;
+                }
+            }
+            if(count>1)
+            {
+                System.out.println("Duplicate number and count is "+num[i]+" --> "+count);
+            }
+        }
+    }
+}

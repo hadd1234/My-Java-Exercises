@@ -1,0 +1,14 @@
+
+import java.util.Random;
+public class RandomNumber
+{
+    public static void main(String[] args)
+    {
+        int num = (int)(Math.random() * 100);
+        System.out.println("Number between 0-99 using Math class "+num);
+        
+        Random rand = new Random();
+        int num2 = rand.nextInt(100);
+        System.out.println("Number between 0-99 using Random function "+num2);
+    }
+}

@@ -1,0 +1,19 @@
+import java.util.*;
+public class FirstRepeatedCharInString
+{
+    public static void main(String[] args)
+    {
+        String str = "harshad";
+        HashSet<Character> set=new HashSet<Character>();
+        for(char c:str.toCharArray())
+        {
+            set.add(c);
+            if(set.contains(c))
+            {
+                System.out.println("First repeated char is: "+c);
+                break;
+            }
+        }
+        
+    }
+}

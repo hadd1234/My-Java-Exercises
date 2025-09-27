@@ -1,0 +1,73 @@
+import java.util.*;
+public class Set1
+{
+    public static void main(String[] args)
+    {
+        String[] arr1={"Harshad", "Amit", "Ravi"};
+        String[] arr2={"Amit", "Sneha", "Ravi"};
+        HashSet<String> set=new HashSet<String>();
+        for(String s:arr1)
+        {
+            set.add(s);
+        }
+        for(String a:arr2)
+        {
+            set.add(a);
+        }
+        System.out.println("Unique values are "+set);
+        
+        String str="programming";
+        HashSet<Character> set1=new HashSet<Character>();
+        for(char c:str.toCharArray())
+        {
+            if(set1.contains(c))
+            {
+                System.out.println("First repeating char is "+c);
+                break;
+            }
+            set1.add(c);
+        }
+        
+        HashSet<Integer> set2=new HashSet<Integer>();
+        HashSet<Integer> set3=new HashSet<Integer>();
+        HashSet<Integer> set4=new HashSet<Integer>();
+        int[] num={1,2,3,4,5};
+        int[] num2={4,5,6,7,8};
+        for(int x:num)
+        {
+            set2.add(x);
+        }
+        System.out.println("First set"+set2);
+        for(int z:num2)
+        {
+            set3.add(z);
+        }
+        
+        System.out.println("second set"+set3);
+        //set2.addAll(set3);
+       // System.out.println("Merged set"+set2);
+        for(int r:set2)
+        {
+            set4.add(r);
+        }
+        for(int e:set3)
+        {
+            if(set4.contains(e))
+            {
+                System.out.println("Inrcept number is "+e);
+            }
+            else if(!set4.contains(e))
+            {
+                System.out.println("Different number is "+e);
+            }
+            set4.add(e);
+        }
+        System.out.println("Final unique merged set"+set4);
+        
+        
+        
+        
+        
+        
+    }
+}

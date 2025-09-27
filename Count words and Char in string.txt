@@ -1,0 +1,21 @@
+public class CountWordsAndChar
+{
+    public static void main(String args[])
+    {
+        String sentance = "My name is harshad";
+        String str = "harshad";
+        int wordCount= wordCount(sentance);
+        int charCount= charCount(str);
+        System.out.println("Words in santence "+wordCount);
+        System.out.println("Char in String "+charCount);
+    }
+    public static int wordCount(String santance)
+    {
+        String[] strCount= santance.split(" ");
+        return strCount.length;
+    }
+    public static int charCount(String str)
+    {
+        return str.length();
+    }
+}

@@ -1,0 +1,44 @@
+public class Reverse
+{
+    public static void main (String ags[])
+    {
+        int number = -1234;
+        String str = "Harshad";
+        String revStr= reverseStr(str);
+        System.out.println("Reverse string of "+str+" is "+revStr);
+        int revNum= reverseNum(number);
+        System.out.println("Reverse number is "+revNum);
+        
+    }
+    public static String reverseStr(String str)
+    {
+        String rev="";
+        for(int i=str.length()-1; i>=0; i--)
+        {
+            rev+=str.charAt(i);
+        }
+        return rev;
+    }
+    public static int reverseNum(int number)
+    {
+        int revNum=0;
+        boolean isNegative=false;
+        if(number<0)
+        {
+            isNegative=true;
+        }
+        number=Math.abs(number);
+        while(number!=0)
+        {
+            int digit= number%10;
+            revNum = revNum * 10 + digit;
+            number = number/10;
+        }
+        if(isNegative)
+        {
+            revNum = -revNum;
+        }
+        return revNum;
+    }
+    
+}

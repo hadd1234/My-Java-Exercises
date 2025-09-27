@@ -1,0 +1,14 @@
+public class FindGCD
+{
+    public static void main(String[] args)
+    {
+        int a=45, b=65;
+        while(b!=0)
+        {
+            int temp=b;
+            b=b%a;
+            a=temp;
+        }
+        System.out.println("GCD is "+a);
+    }
+}

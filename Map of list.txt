@@ -1,0 +1,84 @@
+import java.util.*;
+
+public class Project
+{
+    public static void main(String args[])
+    {
+        Map<String, List<String>> projectTest = new HashMap<>();
+        projectTest.put("Project1", new ArrayList<>(Arrays.asList("TC-01", "TC-02", "TC-03")));
+        projectTest.put("Project2", new ArrayList<>(Arrays.asList("TC-04", "TC-05", "TC-06")));
+        projectTest.put("Project3", new ArrayList<>(Arrays.asList("TC-07", "TC-08", "TC-09")));
+        
+        for(Map.Entry<String, List<String>> entry:projectTest.entrySet())
+        {
+            String project = entry.getKey();
+            System.out.println("Project name is "+project);
+            List<String> testCases = entry.getValue();
+            System.out.println("Test cases are as below");
+            for(String t:testCases)
+            {
+                System.out.println(" - "+t);
+            }
+        }
+        //Add new project
+        projectTest.put("Project4", new ArrayList<>(Arrays.asList("TC-10", "TC-11", "TC-12")));
+        System.out.println(projectTest.entrySet());
+       
+        //Add new Test case
+        List<String> project1 = projectTest.get("Project1");
+        project1.add("TC-12");
+       System.out.println(projectTest.entrySet());
+       
+       //Remove test case
+       List<String> project2 = projectTest.get("Project2");
+       project2.remove("TC-04");
+       System.out.println(projectTest.entrySet());
+       
+       //Searching test case in collection
+       String srchTC = "TC-11";
+       String foundPro = "";
+       for(Map.Entry<String, List<String>> entry: projectTest.entrySet())
+       {
+           foundPro = entry.getKey();
+           List<String> proValues = entry.getValue();
+           for(String s:proValues)
+           {
+               if(s.equals(srchTC))
+               {
+                System.out.println(srchTC+" Found in "+foundPro);
+                break;
+               }
+           }
+        }
+        
+        //Total number of test cases accross the project.
+        int tcCount=0;
+        for(Map.Entry<String, List<String>> entry: projectTest.entrySet())
+        {
+           List<String> tcList = entry.getValue();
+           for(String C: tcList)
+            {
+                tcCount ++;
+            }
+        }
+        System.out.println("Total number of test cases are "+tcCount);
+       
+       // Project has more than 3 test cases
+       int tcCnt=0;
+        for(Map.Entry<String, List<String>> entry: projectTest.entrySet())
+        {
+           List<String> tcList = entry.getValue();
+           for(String C: tcList)
+            {
+                tcCnt ++;
+            }
+            if(tcCnt > 3)
+            {
+                System.out.println(entry.getKey()+" this project has more than 3 test cases");
+            }
+            tcCnt=0;
+        }
+        
+        
+    }
+}
